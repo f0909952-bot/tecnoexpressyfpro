@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tecno xpress YF — Catálogo y Cotizador Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Paleta y estilos base para tecno xpress YF */
+    :root {
+      --bg-base: #06070a;
+      --bg-elevated: #0c0e14;
+      --bg-card: #10131c;
+      --text-main: #f3f5fa;
+      --text-muted: #98a2b3;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --neon-blue: #0077ff;
+      --crimson-dark: #7f0d1c;
+      --crimson-bright: #b91c2e;
+      --crimson-glow: rgba(127, 13, 28, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(0, 119, 255, 0.28);
+    }
+
+    html,
+    body {
+      font-family: "Inter", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    button,
+    input,
+    a {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Cinta superior animada */
+    .marquee-banner {
+      background: linear-gradient(90deg, #040812 0%, #07132b 50%, #040812 100%);
+      border-bottom: 1px solid rgba(0, 119, 255, 0.35);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: lowercase;
+      color: #1c88ff;
+      text-shadow: 0 0 8px rgba(0, 119, 255, 0.9);
+      padding: 0 28px;
+    }
+
+    .marquee-sep {
+      color: #7f0d1c;
+      font-weight: 900;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Cabecera principal */
+    header.hero {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(0, 119, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(127, 13, 28, 0.28), transparent 48%),
+        linear-gradient(180deg, #050609 0%, #090c14 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 32px 20px 36px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-tecno {
+      font-family: "Arial Black", "Trebuchet MS", sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.7rem, 4.2vw, 2.65rem);
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      color: #1c88ff;
+      text-shadow: 0 0 12px rgba(0, 119, 255, 0.85);
+    }
+
+    .brand-yf {
+      font-family: Impact, "Arial Narrow", "Arial Black", sans-serif;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      line-height: 0.88;
+      letter-spacing: 0.04em;
+      color: #8a0c1e;
+      text-transform: uppercase;
+      transform: skewX(-9deg) rotate(-2deg);
+      display: inline-block;
+      text-shadow: 2px 2px 0px #2b0308, 0 0 18px rgba(127, 13, 28, 0.85);
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: #d0d5dd;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Estructura principal */
+    .main-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      gap: 28px;
+      align-items: start;
+      overflow-x: clip;
+    }
+
+    .main-container > section,
+    .main-container > aside {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 980px) {
+      .main-container {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .controls-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--neon-blue);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #0055cc, #0077ff);
+      color: #ffffff;
+      border-color: #3b96ff;
+    }
+
+    /* Cuadrícula de catálogo */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #6ab2ff;
+      background: rgba(0, 119, 255, 0.12);
+      border: 1px solid rgba(0, 119, 255, 0.28);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-disponible {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-encargo {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .item-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .item-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .item-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .add-btn {
+      background: var(--crimson-dark);
+      color: #ffffff;
+      border: 1px solid rgba(220, 38, 60, 0.45);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--crimson-bright);
+      box-shadow: 0 0 12px var(--crimson-glow);
+    }
+
+    /* Panel lateral de cotización */
+    .quote-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      min-width: 0;
+    }
+
+    .quote-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .quote-count {
+      background: rgba(0, 119, 255, 0.16);
+      color: #6ab2ff;
+      border: 1px solid rgba(0, 119, 255, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .quote-helper {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .client-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 9px 12px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .client-input:focus {
+      border-color: var(--neon-blue);
+    }
+
+    .quote-items {
+      max-height: 310px;
+      overflow-y: auto;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .empty-quote {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding: 24px 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+    }
+
+    .quote-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .quote-row-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .quote-row-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .quote-row-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      font-size: 0.84rem;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .total-label {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .total-amount {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      text-align: right;
+    }
+
+    .wa-link-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #15803d;
+      color: #ffffff;
+      border: 1px solid #22c55e;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 9px;
+    }
+
+    .wa-link-btn:hover {
+      background: #16a34a;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .clear-btn {
+      width: 100%;
+      background: transparent;
+      color: #f87171;
+      border: none;
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .summary-preview {
+      margin-top: 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(0, 119, 255, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer.site-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer.site-footer strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <!-- Cinta superior animada -->
+  <div class="marquee-banner" aria-label="Cinta de marca tecno xpress">
+    <div class="marquee-track">
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+      <span class="marquee-item">tecno xpress <span class="marquee-sep">//</span></span>
+    </div>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-lockup">
+        <span class="brand-tecno">tecno xpress</span>
+        <span class="brand-yf">YF</span>
+      </div>
+      <p class="hero-subtitle">
+        Catálogo y Cotizador Web — Consolas usadas PS1, PS2, PS3 Slim y portátiles Nintendo DS / 3DS, accesorios para poner controles, piezas de repuesto y servicios técnicos.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">PS1 · PS2 · PS3 Slim</span>
+        <span class="hero-badge">Nintendo DS · 3DS</span>
+        <span class="hero-badge">Consolas Usadas y Piezas</span>
+        <span class="hero-badge">Envío directo a WhatsApp</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal: catálogo y cotizador -->
+  <main class="main-container">
+    <section>
+      <div class="controls-panel">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Buscar consola usada, pieza PS3/PS2/DS/3DS, accesorio para controles o servicio..."
+          aria-label="Buscar producto o servicio"
+        />
+        <div class="filter-row" id="filterRow">
+          <button type="button" class="filter-btn active" data-cat="Todos">Todos</button>
+          <button type="button" class="filter-btn" data-cat="Consolas Usadas">Consolas Usadas</button>
+          <button type="button" class="filter-btn" data-cat="PS1 y PS2">PS1 y PS2</button>
+          <button type="button" class="filter-btn" data-cat="PS3 Slim">PS3 Slim</button>
+          <button type="button" class="filter-btn" data-cat="Nintendo DS y 3DS">Nintendo DS y 3DS</button>
+          <button type="button" class="filter-btn" data-cat="Accesorios Controles">Accesorios Controles</button>
+          <button type="button" class="filter-btn" data-cat="Piezas y Hardware">Piezas y Hardware</button>
+          <button type="button" class="filter-btn" data-cat="Servicios">Servicios</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <aside class="quote-panel" id="carritoPanel">
+      <div class="quote-header">
+        <h2 class="quote-title">Tu Cotización</h2>
+        <span class="quote-count" id="quoteCount">0</span>
+      </div>
+      <p class="quote-helper">Toca + Agregar en los artículos para armar tu pedido y ver el total.</p>
+
+      <input
+        type="text"
+        id="clientName"
+        class="client-input"
+        placeholder="Tu nombre (opcional)"
+        aria-label="Tu nombre"
+      />
+
+      <div class="quote-items" id="quoteItems">
+        <div class="empty-quote">Aún no has agregado productos o servicios al carrito.</div>
+      </div>
+
+      <div class="total-box">
+        <span class="total-label">Total estimado:</span>
+        <span class="total-amount" id="totalAmount">$0.00</span>
+      </div>
+
+      <a
+        id="waSendLink"
+        class="wa-link-btn"
+        href="https://wa.me/584263718660"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Enviar a WhatsApp</a>
+      <button type="button" class="secondary-btn" id="summaryBtn">Ver / Copiar resumen del pedido</button>
+      <button type="button" class="clear-btn" id="clearBtn">Vaciar carrito</button>
+
+      <div class="summary-preview" id="summaryPreview"></div>
+    </aside>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <p>desarrollado por <strong>Yanierd Fiallo</strong> sección b de ciencias y tecnología</p>
+  </footer>
+
+  <!-- Notificación flotante -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const WHATSAPP_PHONE = "584263718660";
+
+      // Catálogo completo de productos y servicios
+      const CATALOGO_YF = [
+        {
+          id: "ps3-slim-usada",
+          name: "PS3 Slim Usada (Probada + Control)",
+          category: "Consolas Usadas",
+          status: "Disponible",
+          price: 115,
+          desc: "Consola PS3 Slim usada revisada, mantenimiento térmico al día, cableado y control probado."
+        },
+        {
+          id: "ps2-slim-usada",
+          name: "PS2 Slim Usada (Lista para Juego)",
+          category: "Consolas Usadas",
+          status: "Disponible",
+          price: 55,
+          desc: "Consola PS2 Slim usada verificada en lectura y carga de juegos, ideal para uso doméstico o local."
+        },
+        {
+          id: "n3ds-usada",
+          name: "Nintendo 3DS Usada (Pantallas y Botones OK)",
+          category: "Consolas Usadas",
+          status: "Por encargo",
+          price: 95,
+          desc: "Portátil Nintendo 3DS usada con bisagra firme, carga verificada y botones probados."
+        },
+        {
+          id: "nds-lite-usada",
+          name: "Nintendo DS Lite Usada",
+          category: "Consolas Usadas",
+          status: "Disponible",
+          price: 60,
+          desc: "Consola portátil Nintendo DS Lite usada con cargador y prueba de pantalla táctil y audio."
+        },
+        {
+          id: "ps1-clasica-usada",
+          name: "PS1 Clásica Usada (Revisada)",
+          category: "Consolas Usadas",
+          status: "Disponible",
+          price: 45,
+          desc: "Consola PS1 usada probada en alimentación, salida de video y puertos de control."
+        },
+        {
+          id: "soporte-pared-dual",
+          name: "Accesorio para Poner Controles: Soporte de Pared Dual",
+          category: "Accesorios Controles",
+          status: "Disponible",
+          price: 10.5,
+          desc: "Accesorio para colgar y ordenar controles PS3, PS2 o inalámbricos en pared sin golpear analógicos."
+        },
+        {
+          id: "base-escritorio-controles",
+          name: "Accesorio para Poner Controles: Base de Escritorio",
+          category: "Accesorios Controles",
+          status: "Disponible",
+          price: 12,
+          desc: "Soporte de mesa para poner y exhibir controles de consola de forma ordenada y estable."
+        },
+        {
+          id: "gancho-bajo-escritorio",
+          name: "Accesorio para Poner Controles: Gancho Bajo Escritorio",
+          category: "Accesorios Controles",
+          status: "Disponible",
+          price: 8,
+          desc: "Soporte oculto bajo repisa o escritorio para colocar controles y liberar espacio superior."
+        },
+        {
+          id: "grips-analogicos",
+          name: "Grips de Silicona y Protectores de Analógicos",
+          category: "Accesorios Controles",
+          status: "Disponible",
+          price: 5.5,
+          desc: "Accesorio antideslizante para mejorar agarre en sesiones largas y proteger las palancas."
+        },
+        {
+          id: "pieza-ps3-cooler",
+          name: "Pieza PS3 Slim: Cooler + Pasta Térmica",
+          category: "Piezas y Hardware",
+          status: "Disponible",
+          price: 16,
+          desc: "Pieza de repuesto de ventilación y pasta térmica para mantener estables las temperaturas en PS3 Slim."
+        },
+        {
+          id: "pieza-ps3-fuente-hdmi",
+          name: "Pieza PS3: Fuente Interna, Cable Flex y Puerto HDMI",
+          category: "Piezas y Hardware",
+          status: "Por encargo",
+          price: 22,
+          desc: "Piezas internas de reemplazo para fallas de encendido, señal de video o conexión en PS3."
+        },
+        {
+          id: "pieza-ps2-membranas",
+          name: "Pieza PS2: Membrana Conductora, Gomas y Analógicos",
+          category: "Piezas y Hardware",
+          status: "Disponible",
+          price: 7.5,
+          desc: "Piezas de repuesto para recuperar respuesta precisa de botones y palancas en controles PS2."
+        },
+        {
+          id: "pieza-ps2-lente-av",
+          name: "Pieza PS2: Lente Óptico, Cable AV y Fuente de Poder",
+          category: "Piezas y Hardware",
+          status: "Disponible",
+          price: 13,
+          desc: "Piezas de repuesto y alimentación para restaurar lectura, video y energía en PS2."
+        },
+        {
+          id: "pieza-ds3ds-bateria-stylus",
+          name: "Pieza DS / 3DS: Batería de Repuesto y Lápices Stylus",
+          category: "Piezas y Hardware",
+          status: "Disponible",
+          price: 11,
+          desc: "Batería nueva de reemplazo y lápices táctiles compatibles para consolas Nintendo DS y 3DS."
+        },
+        {
+          id: "pieza-ds3ds-circle-bisagra",
+          name: "Pieza 3DS / DS: Circle Pad, Bisagra y Cable Flex",
+          category: "Piezas y Hardware",
+          status: "Por encargo",
+          price: 14.5,
+          desc: "Piezas de repuesto para dirección analógica, sujeción de pantalla y conexión interna en DS / 3DS."
+        },
+        {
+          id: "config-opl-ps2",
+          name: "Configuración de Almacenamiento PS2 (OPL / USB)",
+          category: "PS1 y PS2",
+          status: "Disponible",
+          price: 12,
+          desc: "Preparación y organización de carga digital en PS2 con revisión de compatibilidad."
+        },
+        {
+          id: "control-ps1-ps2",
+          name: "Control PS1 / PS2 Revisado y Calibrado",
+          category: "PS1 y PS2",
+          status: "Disponible",
+          price: 9.5,
+          desc: "Control probado en todos sus ejes, vibración y botones antes de entrega."
+        },
+        {
+          id: "mantenimiento-ps3-slim",
+          name: "Mantenimiento Preventivo Integral PS3 Slim",
+          category: "PS3 Slim",
+          status: "Disponible",
+          price: 18,
+          desc: "Limpieza interna profunda, cambio de pasta térmica y prueba de estrés térmico."
+        },
+        {
+          id: "optimizacion-ps3-slim",
+          name: "Optimización y Configuración de Sistema PS3 Slim",
+          category: "PS3 Slim",
+          status: "Disponible",
+          price: 15,
+          desc: "Ajuste de sistema, utilidades y verificación de almacenamiento interno."
+        },
+        {
+          id: "revision-ds-3ds",
+          name: "Revisión Técnica y Limpieza Portátil DS / 3DS",
+          category: "Nintendo DS y 3DS",
+          status: "Disponible",
+          price: 12.5,
+          desc: "Limpieza de ranuras, gatillos, bisagra y prueba de pantallas táctil y superior."
+        },
+        {
+          id: "diagnostico-soldadura",
+          name: "Diagnóstico Electrónico y Soldadura de Precisión",
+          category: "Servicios",
+          status: "Disponible",
+          price: 10,
+          desc: "Revisión con multímetro, reparación de pistas, conectores y cables cortados."
+        },
+        {
+          id: "fuente-500w-regulador",
+          name: "Fuente de Poder Certificada 500W / Regulador",
+          category: "Piezas y Hardware",
+          status: "Por encargo",
+          price: 38,
+          desc: "Protección eléctrica y alimentación estable para equipos y estaciones de juego."
+        }
+      ];
+
+      let carrito = [];
+      let categoriaActiva = "Todos";
+      let textoBusqueda = "";
+      let toastTimeout = null;
+
+      // Escapa caracteres especiales para evitar inyección HTML
+      function escaparHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Formatea valores numéricos como moneda en dólares
+      function formatearPrecio(valor) {
+        const num = Number(valor);
+        return "$" + (Number.isNaN(num) ? 0 : num).toFixed(2);
+      }
+
+      // Muestra un aviso breve en la parte inferior
+      function mostrarAviso(mensaje) {
+        const toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = mensaje;
+        toast.className = "toast show";
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toast.className = "toast";
+        }, 2000);
+      }
+
+      // Calcula el total exacto usando centavos para evitar errores de punto flotante
+      function calcularTotal() {
+        let centavos = 0;
+        for (let i = 0; i < carrito.length; i++) {
+          centavos += Math.round(Number(carrito[i].price) * 100) * Number(carrito[i].qty);
+        }
+        return centavos / 100;
+      }
+
+      // Construye el texto completo de la cotización para WhatsApp y resumen
+      function construirMensajeWhatsApp() {
+        const inputNombre = document.getElementById("clientName");
+        const nombre = inputNombre ? inputNombre.value.trim() : "";
+        const total = calcularTotal();
+        const lineas = ["Hola, quiero cotizar en tecno xpress YF:"];
+
+        if (nombre) {
+          lineas.push("Cliente: " + nombre);
+        }
+        lineas.push("");
+
+        for (let i = 0; i < carrito.length; i++) {
+          const item = carrito[i];
+          const subtotal = (item.price * item.qty).toFixed(2);
+          lineas.push("- " + item.qty + "x " + item.name + " ($" + subtotal + ")");
+        }
+
+        lineas.push("");
+        lineas.push("Total estimado: $" + total.toFixed(2));
+        return lineas.join("\n");
+      }
+
+      // Mantiene actualizado el enlace directo de WhatsApp
+      function actualizarEnlaceWhatsApp() {
+        const linkEl = document.getElementById("waSendLink");
+        if (!linkEl) return;
+        if (carrito.length === 0) {
+          linkEl.setAttribute("href", "https://wa.me/" + WHATSAPP_PHONE);
+          return;
+        }
+        linkEl.setAttribute(
+          "href",
+          "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(construirMensajeWhatsApp())
+        );
+      }
+
+      // Dibuja los artículos del carrito, cantidades, subtotales y total estimado
+      function renderizarCarrito() {
+        const itemsCont = document.getElementById("quoteItems");
+        const countEl = document.getElementById("quoteCount");
+        const totalEl = document.getElementById("totalAmount");
+        const previewEl = document.getElementById("summaryPreview");
+
+        let totalUnidades = 0;
+        for (let i = 0; i < carrito.length; i++) {
+          totalUnidades += carrito[i].qty;
+        }
+
+        if (countEl) countEl.textContent = String(totalUnidades);
+        if (totalEl) totalEl.textContent = formatearPrecio(calcularTotal());
+        actualizarEnlaceWhatsApp();
+
+        if (!itemsCont) return;
+
+        if (carrito.length === 0) {
+          itemsCont.innerHTML = '<div class="empty-quote">Aún no has agregado productos o servicios al carrito.</div>';
+          if (previewEl && previewEl.style.display === "block") {
+            previewEl.textContent = "";
+          }
+          return;
+        }
+
+        let htmlFilas = "";
+        for (let j = 0; j < carrito.length; j++) {
+          const fila = carrito[j];
+          const subtotalFila = fila.price * fila.qty;
+          htmlFilas +=
+            '<div class="quote-row">' +
+              '<div class="quote-row-info">' +
+                '<div class="quote-row-name">' + escaparHtml(fila.name) + "</div>" +
+                '<div class="quote-row-sub">' + formatearPrecio(fila.price) + " c/u · Subtotal: " + formatearPrecio(subtotalFila) + "</div>" +
+              "</div>" +
+              '<div class="qty-controls">' +
+                '<button type="button" class="qty-btn" data-accion="restar" data-indice="' + j + '" aria-label="Restar">-</button>' +
+                '<span class="qty-num">' + fila.qty + "</span>" +
+                '<button type="button" class="qty-btn" data-accion="sumar" data-indice="' + j + '" aria-label="Sumar">+</button>' +
+              "</div>" +
+            "</div>";
+        }
+        itemsCont.innerHTML = htmlFilas;
+
+        if (previewEl && previewEl.style.display === "block") {
+          previewEl.textContent = construirMensajeWhatsApp();
+        }
+      }
+
+      // Agrega un artículo nuevo o incrementa su cantidad si ya está en el carrito
+      function agregarArticulo(idArticulo) {
+        try {
+          const encontrado = CATALOGO_YF.find(function (item) {
+            return item.id === idArticulo;
+          });
+          if (!encontrado) return;
+
+          const existente = carrito.find(function (item) {
+            return item.id === encontrado.id;
+          });
+
+          if (existente) {
+            existente.qty += 1;
+          } else {
+            carrito.push({
+              id: encontrado.id,
+              name: encontrado.name,
+              price: Number(encontrado.price),
+              qty: 1
+            });
+          }
+
+          renderizarCarrito();
+          mostrarAviso("Agregado · Total: " + formatearPrecio(calcularTotal()));
+        } catch (err) {
+          mostrarAviso("No se pudo agregar el artículo.");
+        }
+      }
+
+      // Modifica la cantidad de un ítem y elimina la fila si llega a 0
+      function cambiarCantidad(indice, delta) {
+        if (indice < 0 || indice >= carrito.length) return;
+        const nuevaCantidad = carrito[indice].qty + delta;
+        if (nuevaCantidad <= 0) {
+          carrito.splice(indice, 1);
+        } else {
+          carrito[indice].qty = nuevaCantidad;
+        }
+        renderizarCarrito();
+      }
+
+      // Renderiza las tarjetas del catálogo según categoría y búsqueda
+      function renderizarCatalogo() {
+        const grid = document.getElementById("catalogGrid");
+        if (!grid) return;
+
+        const q = textoBusqueda.trim().toLowerCase();
+        const lista = CATALOGO_YF.filter(function (prod) {
+          const coincideCat = categoriaActiva === "Todos" || prod.category === categoriaActiva;
+          const textoItem = (prod.name + " " + prod.category + " " + prod.status + " " + prod.desc).toLowerCase();
+          const coincideBusq = !q || textoItem.indexOf(q) !== -1;
+          return coincideCat && coincideBusq;
+        });
+
+        if (lista.length === 0) {
+          grid.innerHTML = '<div class="empty-quote" style="grid-column: 1 / -1;">No se encontraron artículos o servicios con ese filtro.</div>';
+          return;
+        }
+
+        let htmlTarjetas = "";
+        for (let k = 0; k < lista.length; k++) {
+          const item = lista[k];
+          const esEncargo = item.status === "Por encargo";
+          const claseEstado = esEncargo ? "status-pill status-encargo" : "status-pill status-disponible";
+          htmlTarjetas +=
+            '<article class="item-card">' +
+              "<div>" +
+                '<div class="card-top">' +
+                  '<span class="cat-tag">' + escaparHtml(item.category) + "</span>" +
+                  '<span class="' + claseEstado + '">' + escaparHtml(item.status) + "</span>" +
+                "</div>" +
+                '<h3 class="item-title">' + escaparHtml(item.name) + "</h3>" +
+                '<p class="item-desc">' + escaparHtml(item.desc) + "</p>" +
+              "</div>" +
+              '<div class="card-bottom">' +
+                '<span class="item-price">' + formatearPrecio(item.price) + "</span>" +
+                '<button type="button" class="add-btn" data-id="' + escaparHtml(item.id) + '">+ Agregar</button>' +
+              "</div>" +
+            "</article>";
+        }
+        grid.innerHTML = htmlTarjetas;
+      }
+
+      // Delegación de eventos para botones "+ Agregar"
+      const gridEl = document.getElementById("catalogGrid");
+      if (gridEl) {
+        gridEl.addEventListener("click", function (ev) {
+          let nodo = ev.target;
+          while (nodo && nodo !== gridEl) {
+            if (nodo.getAttribute && nodo.getAttribute("data-id")) {
+              agregarArticulo(nodo.getAttribute("data-id"));
+              return;
+            }
+            nodo = nodo.parentNode;
+          }
+        });
+      }
+
+      // Delegación de eventos para botones "-" y "+" del carrito
+      const quoteItemsEl = document.getElementById("quoteItems");
+      if (quoteItemsEl) {
+        quoteItemsEl.addEventListener("click", function (ev) {
+          let nodo = ev.target;
+          while (nodo && nodo !== quoteItemsEl) {
+            if (nodo.getAttribute && nodo.getAttribute("data-accion")) {
+              const idx = parseInt(nodo.getAttribute("data-indice"), 10);
+              const accion = nodo.getAttribute("data-accion");
+              if (!Number.isNaN(idx)) {
+                cambiarCantidad(idx, accion === "sumar" ? 1 : -1);
+              }
+              return;
+            }
+            nodo = nodo.parentNode;
+          }
+        });
+      }
+
+      // Delegación de eventos para botones de categoría
+      const filterRowEl = document.getElementById("filterRow");
+      if (filterRowEl) {
+        filterRowEl.addEventListener("click", function (ev) {
+          let nodo = ev.target;
+          while (nodo && nodo !== filterRowEl) {
+            if (nodo.getAttribute && nodo.getAttribute("data-cat")) {
+              categoriaActiva = nodo.getAttribute("data-cat");
+              const botones = filterRowEl.getElementsByTagName("button");
+              for (let i = 0; i < botones.length; i++) {
+                botones[i].className = "filter-btn";
+              }
+              nodo.className = "filter-btn active";
+              renderizarCatalogo();
+              return;
+            }
+            nodo = nodo.parentNode;
+          }
+        });
+      }
+
+      // Envío directo a WhatsApp
+      const waLinkEl = document.getElementById("waSendLink");
+      if (waLinkEl) {
+        waLinkEl.addEventListener("click", function (ev) {
+          if (carrito.length === 0) {
+            ev.preventDefault();
+            mostrarAviso("Agrega al menos un artículo al carrito primero.");
+            return;
+          }
+          actualizarEnlaceWhatsApp();
+          const urlFinal = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(construirMensajeWhatsApp());
+          window.open(urlFinal, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      // Ver y copiar resumen del pedido
+      const summaryBtnEl = document.getElementById("summaryBtn");
+      if (summaryBtnEl) {
+        summaryBtnEl.addEventListener("click", function () {
+          if (carrito.length === 0) {
+            mostrarAviso("El carrito está vacío.");
+            return;
+          }
+          const texto = construirMensajeWhatsApp();
+          const previewEl = document.getElementById("summaryPreview");
+          if (previewEl) {
+            previewEl.textContent = texto;
+            previewEl.style.display = "block";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(
+              function () { mostrarAviso("Resumen copiado al portapapeles."); },
+              function () { mostrarAviso("Resumen listo para copiar."); }
+            );
+          } else {
+            mostrarAviso("Resumen listo para copiar.");
+          }
+        });
+      }
+
+      // Vaciar carrito
+      const clearBtnEl = document.getElementById("clearBtn");
+      if (clearBtnEl) {
+        clearBtnEl.addEventListener("click", function () {
+          carrito = [];
+          const previewEl = document.getElementById("summaryPreview");
+          if (previewEl) {
+            previewEl.style.display = "none";
+            previewEl.textContent = "";
+          }
+          renderizarCarrito();
+          mostrarAviso("Carrito vaciado.");
+        });
+      }
+
+      // Buscador en tiempo real
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) {
+        searchEl.addEventListener("input", function () {
+          textoBusqueda = searchEl.value || "";
+          renderizarCatalogo();
+        });
+      }
+
+      // Actualiza el mensaje si cambia el nombre del cliente
+      const clientNameEl = document.getElementById("clientName");
+      if (clientNameEl) {
+        clientNameEl.addEventListener("input", function () {
+          actualizarEnlaceWhatsApp();
+          const previewEl = document.getElementById("summaryPreview");
+          if (previewEl && previewEl.style.display === "block" && carrito.length > 0) {
+            previewEl.textContent = construirMensajeWhatsApp();
+          }
+        });
+      }
+
+      // Renderizado inicial inmediato
+      renderizarCatalogo();
+      renderizarCarrito();
+    })();
+  </script>
+</body>
+</html>
